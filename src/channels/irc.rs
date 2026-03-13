@@ -587,6 +587,7 @@ impl Channel for IrcChannel {
                             .unwrap_or_default()
                             .as_secs(),
                         thread_ts: None,
+                chat_type: None,
                     };
 
                     if tx.send(channel_msg).await.is_err() {

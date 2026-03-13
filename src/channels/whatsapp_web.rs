@@ -439,6 +439,15 @@ impl Channel for WhatsAppWebChannel {
                                         return;
                                     }
 
+                                    // Detect chat type from JID suffix
+                                    let chat_type = if chat.ends_with("@g.us") {
+                                        Some("group".to_string())
+                                    } else if chat.ends_with("@c.us") || chat.ends_with("@s.whatsapp.net") || chat.ends_with("@lid") {
+                                        Some("dm".to_string())
+                                    } else {
+                                        Some("unknown".to_string())
+                                    };
+
                                     if let Err(e) = tx_inner
                                         .send(ChannelMessage {
                                             id: uuid::Uuid::new_v4().to_string(),
@@ -449,6 +458,7 @@ impl Channel for WhatsAppWebChannel {
                                             content: trimmed.to_string(),
                                             timestamp: chrono::Utc::now().timestamp() as u64,
                                             thread_ts: None,
+                                            chat_type,
                                         })
                                         .await
                                     {

@@ -267,6 +267,7 @@ impl LinqChannel {
             channel: "linq".to_string(),
             timestamp,
             thread_ts: None,
+                chat_type: None,
         });
 
         messages

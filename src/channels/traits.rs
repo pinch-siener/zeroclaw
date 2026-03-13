@@ -12,6 +12,8 @@ pub struct ChannelMessage {
     /// Platform thread identifier (e.g. Slack `ts`, Discord thread ID).
     /// When set, replies should be posted as threaded responses.
     pub thread_ts: Option<String>,
+    /// Chat type: "dm", "group", or "unknown"
+    pub chat_type: Option<String>,
 }
 
 /// Message to send through a channel

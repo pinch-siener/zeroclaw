@@ -1707,6 +1707,7 @@ async fn process_channel_message(
             "message_id": msg.id,
             "reply_target": msg.reply_target,
             "content_preview": truncate_with_ellipsis(&msg.content, 160),
+            "chat_type": msg.chat_type,
         }),
     );
 
