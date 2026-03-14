@@ -77,7 +77,6 @@ mod tests {
                 recipient: "user".into(),
                 subject: None,
                 thread_ts: None,
-                chat_type: None,
             })
             .await;
         assert!(result.is_ok());
@@ -92,7 +91,6 @@ mod tests {
                 recipient: String::new(),
                 subject: None,
                 thread_ts: None,
-                chat_type: None,
             })
             .await;
         assert!(result.is_ok());
